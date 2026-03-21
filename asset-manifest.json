@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/phone-book-usestef/static/css/main.f855e6bc.css",
-    "main.js": "/phone-book-usestef/static/js/main.fbb3e831.js",
+    "main.js": "/phone-book-usestef/static/js/main.b62f4b07.js",
     "index.html": "/phone-book-usestef/index.html",
     "main.f855e6bc.css.map": "/phone-book-usestef/static/css/main.f855e6bc.css.map",
-    "main.fbb3e831.js.map": "/phone-book-usestef/static/js/main.fbb3e831.js.map"
+    "main.b62f4b07.js.map": "/phone-book-usestef/static/js/main.b62f4b07.js.map"
   },
   "entrypoints": [
     "static/css/main.f855e6bc.css",
-    "static/js/main.fbb3e831.js"
+    "static/js/main.b62f4b07.js"
   ]
 }
