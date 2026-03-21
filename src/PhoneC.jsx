@@ -3,21 +3,15 @@ import { nanoid } from 'nanoid'
 
 export const Phone = () => {
 
-    const [contacts, setContact] = useState([
-    {
-        name: 'Booboo',
-        id: nanoid(),
-        number: '690-3456-2876'
-    }
-    ])
+    const [contacts, setContact] = useState([])
 
     const [filter, setFilter] = useState('')
 
 
     useEffect(() => {
-        if (localStorage.getItem("Contacts") === null) {
-            const contactsforlc = contacts;
-            localStorage.setItem('Contacts', JSON.stringify(contactsforlc))
+        setFilter('')
+        if (JSON.parse(localStorage.getItem('Contacts')) === null || undefined || JSON.parse(localStorage.getItem('Contacts')).length === 0) {
+            localStorage.setItem('Contacts', JSON.stringify(contacts))
       } else {
             const lcContacts = JSON.parse(localStorage.getItem('Contacts'));
             setContact(lcContacts)
@@ -27,8 +21,6 @@ export const Phone = () => {
     useEffect(() => {
         console.log(contacts);
         localStorage.setItem('Contacts', JSON.stringify(contacts));
-        // console.log(filter);
-        // localStorage.setItem('Filter', JSON.stringify(filter));
     }, [contacts]);
 
     const deleteContact = (id) => {
@@ -60,22 +52,26 @@ export const Phone = () => {
 
     }
 
-    // const findContact = (e) => {
-    //     e.preventDefault()
-    //     setFilter(e.target.value)
-
-    //     setContact(contacts.filter((contact) => contact.name.includes(filter)))
-    //     // this.setState({
-    //     // contacts: this.state.contacts.filter((contact) => contact.name.includes(this.state.filter))
-    //     // })
-    // }
     const findContact = (e) => {
-        setFilter(e.target.value);
-    };
+        e.preventDefault()
+        if (e.target.value === '') {
+            setFilter('')
+        } else {
+            setFilter(e.target.value)
+            setContact(contacts.filter((contact) => contact.name.includes(filter)))
+        }
 
-    const filteredContacts = contacts.filter(contact =>
-        contact.name.toLowerCase().includes((filter || '').toLowerCase())
-    );
+        // this.setState({
+        // contacts: this.state.contacts.filter((contact) => contact.name.includes(this.state.filter))
+        // })
+    }
+    // const findContact = (e) => {
+    //     setFilter(e.target.value);
+    // };
+
+    // const filteredContacts = contacts.filter(contact =>
+    //     contact.name.toLowerCase().includes((filter || '').toLowerCase())
+    // );
 
     return (
         <div className="Phone">
