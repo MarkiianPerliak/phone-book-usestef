@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { nanoid } from 'nanoid'
+import { Form } from './Components/Form';
 
 export const Phone = () => {
 
@@ -27,7 +28,8 @@ export const Phone = () => {
         setContact(contacts.filter(contact => contact.id !== id))
     }
 
-    const addConact = (e) => {
+    const addConact = useCallback((e) => {
+
         e.preventDefault();
         let name = e.target.name.value;
         let number = e.target.number.value;
@@ -50,7 +52,8 @@ export const Phone = () => {
         alert(`You already have a contact with the number of ${number}!`)
         }
 
-    }
+    }, []);
+    
 
     const findContact = (e) => {
         e.preventDefault()
@@ -76,25 +79,7 @@ export const Phone = () => {
     return (
         <div className="Phone">
 
-            <form action="" onSubmit={addConact}>
-            <h1>Add Contact</h1>
-            <h3>Name</h3>
-            <input
-                type="text"
-                name="name"
-                title="Name may contain only letters, apostrophe, dash and spaces. For example Adrian, Jacob Mercer, Charles de Batz de Castelmore d'Artagnan"
-                required
-            />
-            <h3>Number</h3>
-            <input
-                type="tel"
-                name="number"
-                title="Phone number must be digits and can contain spaces, dashes, parentheses and can start with +"
-                required
-            />
-
-            <button type="submit">Add Contact</button>
-            </form>
+            <Form addConact={addConact}/>
 
 
             <form onChange={findContact}>
